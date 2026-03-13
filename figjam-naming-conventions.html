@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nommage Composants Figma — Bonnes Pratiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0ece3;
+    --grid: rgba(180,170,155,0.35);
+    --ink: #2d2923;
+    --ink-muted: #7a7060;
+    --yellow: #fde84e;
+    --yellow-dark: #c9b500;
+    --pink: #ff8fab;
+    --pink-dark: #c9405e;
+    --mint: #7de8c8;
+    --mint-dark: #1a9c72;
+    --blue: #93c5fd;
+    --blue-dark: #1d5fa8;
+    --orange: #ffb347;
+    --orange-dark: #b85f00;
+    --purple: #c4b5fd;
+    --purple-dark: #5b21b6;
+    --white: #fffef8;
+    --shadow: rgba(60,50,30,0.13);
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+    padding: 40px 32px 60px;
+    color: var(--ink);
+  }
+
+  /* ── Board header ── */
+  .board-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .board-title {
+    font-family: 'Caveat', cursive;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    max-width: 520px;
+    transform: rotate(-0.5deg);
+  }
+  .board-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .badge-figjam {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    align-self: flex-start;
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+  .divider-line {
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 8px, transparent 8px, transparent 16px);
+    opacity: 0.18;
+    margin-bottom: 36px;
+  }
+
+  /* ── Grid layout ── */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+  }
+
+  /* ── Post-it card ── */
+  .card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 22px 20px 20px;
+    box-shadow: 4px 4px 0 rgba(60,50,30,0.1), 0 2px 12px var(--shadow);
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px) rotate(0deg);
+    box-shadow: 6px 8px 0 rgba(60,50,30,0.12), 0 4px 20px var(--shadow);
+  }
+
+  /* Tape strip on cards */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 56px;
+    height: 22px;
+    background: rgba(253,232,78,0.7);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .card:nth-child(2n)::before { background: rgba(147,197,253,0.7); transform: translateX(-50%) rotate(1.5deg); }
+  .card:nth-child(3n)::before { background: rgba(125,232,200,0.65); transform: translateX(-50%) rotate(-1deg); }
+
+  /* Color tabs on top of cards */
+  .card-tab {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .card-number {
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .card-title {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .card-body {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* ── Code chips ── */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 6px;
+  }
+  .chip {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .chip-bad  { background: #fde8e8; color: #9b1c1c; text-decoration: line-through; }
+  .chip-good { background: #d1fae5; color: #065f46; }
+  .chip-info { background: #ede9fe; color: #4c1d95; }
+  .chip-blue { background: #dbeafe; color: #1e3a8a; }
+  .chip-orange { background: #fff3cd; color: #7c4a00; }
+
+  /* ── Rule rows ── */
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1.5px dashed rgba(60,50,30,0.1);
+  }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rule-text { font-size: 13px; line-height: 1.5; }
+  .rule-text strong { font-weight: 800; }
+
+  /* ── Slash anatomy ── */
+  .slash-demo {
+    background: #f8f7f2;
+    border: 1.5px dashed rgba(60,50,30,0.18);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 2;
+  }
+  .slash-part { display: inline-block; padding: 2px 6px; border-radius: 3px; margin: 1px 0; }
+  .sp-cat    { background: #dbeafe; color: #1e3a8a; }
+  .sp-var    { background: #d1fae5; color: #065f46; }
+  .sp-state  { background: #ede9fe; color: #4c1d95; }
+  .slash-sep { color: var(--ink-muted); font-weight: 700; margin: 0 2px; }
+  .slash-label { font-family: 'Nunito', sans-serif; font-size: 11px; color: var(--ink-muted); display: block; margin-top: 4px; }
+
+  /* ── Compare table ── */
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .compare th {
+    text-align: left;
+    padding: 5px 8px;
+    font-weight: 800;
+    border-bottom: 2px solid rgba(60,50,30,0.12);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+  .compare td {
+    padding: 7px 8px;
+    border-bottom: 1px dashed rgba(60,50,30,0.1);
+    font-family: 'Courier New', monospace;
+  }
+  .compare td.bad  { color: #9b1c1c; }
+  .compare td.good { color: #065f46; }
+
+  /* ── Wide card (spans 2) ── */
+  .card-wide { grid-column: span 2; }
+  .card-full { grid-column: span 3; }
+
+  /* ── Sticky note (mini) ── */
+  .sticky {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 2px 2px 0 rgba(60,50,30,0.1);
+    transform: rotate(-1deg);
+    white-space: nowrap;
+  }
+  .sticky-y  { background: var(--yellow); }
+  .sticky-m  { background: var(--mint); }
+  .sticky-p  { background: var(--pink); }
+  .sticky-b  { background: var(--blue); }
+  .sticky-o  { background: var(--orange); }
+  .sticky-v  { background: var(--purple); }
+
+  /* ── Connector arrows (decorative) ── */
+  .arrow-label {
+    font-family: 'Caveat', cursive;
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin: 4px 0;
+  }
+
+  /* ── Footer ── */
+  .board-footer {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .footer-note {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: var(--ink-muted);
+    transform: rotate(-1deg);
+  }
+
+  @media (max-width: 800px) {
+    .board { grid-template-columns: 1fr 1fr; }
+    .card-wide { grid-column: span 2; }
+    .card-full { grid-column: span 2; }
+  }
+  @media (max-width: 560px) {
+    .board { grid-template-columns: 1fr; }
+    .card-wide, .card-full { grid-column: span 1; }
+    .board-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="board-header">
+  <div>
+    <div class="board-title">Nommage des composants Figma<br>— bonnes pratiques 🎯</div>
+    <div class="board-subtitle">Pour des devs heureux &amp; un Design System solide</div>
+  </div>
+  <div class="badge-figjam">FigJam Board</div>
+</div>
+<div class="divider-line"></div>
+
+<div class="board">
+
+  <!-- CARD 1: Slash hierarchy -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--blue);"></div>
+    <span class="card-number">règle 01</span>
+    <div class="card-title" style="color: var(--blue-dark);">Le slash crée la hiérarchie</div>
+    <div class="card-body">
+      Le slash <code>/</code> structure les composants en sous-dossiers dans l'Assets panel — exactement comme un système de fichiers.
+      <div class="slash-demo">
+        <span class="slash-part sp-cat">Button</span>
+        <span class="slash-sep">/</span>
+        <span class="slash-part sp-var">Primary</span>
+        <span class="slash-sep">/</span>
+        <span class="slash-part sp-state">Hover</span>
+        <span class="slash-label">↑ Catégorie &nbsp;&nbsp;&nbsp;&nbsp; ↑ Variante &nbsp;&nbsp;&nbsp; ↑ État</span>
+      </div>
+      <div class="chip-group" style="margin-top: 14px;">
+        <span class="chip chip-good">Button/Primary</span>
+        <span class="chip chip-good">Button/Ghost</span>
+        <span class="chip chip-good">Icon/Arrow/Down</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: Cas typographique -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--mint);"></div>
+    <span class="card-number">règle 02</span>
+    <div class="card-title" style="color: var(--mint-dark);">Convention de casse</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">🗂️</span>
+        <div class="rule-text"><strong>Composant &amp; page</strong><br>PascalCase → chaque mot commence par une majuscule</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">⚙️</span>
+        <div class="rule-text"><strong>Propriété Variant</strong><br>camelCase → première lettre minuscule</div>
+      </div>
+      <div class="chip-group">
+        <span class="chip chip-info">InputField</span>
+        <span class="chip chip-info">TagStatus</span>
+        <span class="chip chip-blue">size</span>
+        <span class="chip chip-blue">hasIcon</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3: Props Variant -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--purple);"></div>
+    <span class="card-number">règle 03</span>
+    <div class="card-title" style="color: var(--purple-dark);">Noms de propriétés Variant</div>
+    <div class="card-body">
+      Les noms de propriétés s'affichent directement dans le Dev Mode. Ils doivent coller au code.
+      <div class="rule-row" style="margin-top: 10px;">
+        <span class="rule-icon">📐</span>
+        <div class="rule-text"><strong>size</strong> → <code>sm / md / lg</code><br><small style="color:var(--ink-muted)">pas Small / Medium / Large</small></div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🔘</span>
+        <div class="rule-text"><strong>state</strong> → <code>default / hover / focus / disabled</code></div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🎨</span>
+        <div class="rule-text"><strong>variant</strong> → <code>primary / secondary / ghost</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: Boolean wide -->
+  <div class="card card-wide">
+    <div class="card-tab" style="background: var(--yellow);"></div>
+    <span class="card-number">règle 04</span>
+    <div class="card-title" style="color: var(--yellow-dark);">Propriétés Boolean — les préfixes qui parlent aux devs</div>
+    <div class="card-body">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <div style="font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; color: var(--ink-muted);">✓ Bons préfixes</div>
+          <div class="chip-group">
+            <span class="chip chip-good">hasIcon</span>
+            <span class="chip chip-good">isDisabled</span>
+            <span class="chip chip-good">showLabel</span>
+            <span class="chip chip-good">hasPrefix</span>
+            <span class="chip chip-good">withBadge</span>
+          </div>
+          <p style="font-size: 12px; margin-top: 8px; color: var(--ink-muted);">has / is / show / with → se lisent comme des props React/Vue</p>
+        </div>
+        <div>
+          <div style="font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; color: var(--ink-muted);">✗ À éviter</div>
+          <div class="chip-group">
+            <span class="chip chip-bad">Icon visible</span>
+            <span class="chip chip-bad">Avec label</span>
+            <span class="chip chip-bad">Disabled?</span>
+            <span class="chip chip-bad">icon_on</span>
+          </div>
+          <p style="font-size: 12px; margin-top: 8px; color: var(--ink-muted);">Espaces, majuscules, points d'interrogation → incompatibles avec le code</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5: Tokens -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--orange);"></div>
+    <span class="card-number">règle 05</span>
+    <div class="card-title" style="color: var(--orange-dark);">Tokens = structure à 3 niveaux</div>
+    <div class="card-body">
+      Pour Tokens Studio et l'export CSS/JS, les tokens doivent suivre la structure :
+      <div class="slash-demo" style="margin-top: 10px;">
+        <span class="slash-part sp-cat">color</span><span class="slash-sep">.</span>
+        <span class="slash-part sp-var">button</span><span class="slash-sep">.</span>
+        <span class="slash-part sp-state">bg</span><br>
+        <span class="slash-part sp-cat">spacing</span><span class="slash-sep">.</span>
+        <span class="slash-part sp-var">component</span><span class="slash-sep">.</span>
+        <span class="slash-part sp-state">md</span><br>
+        <span class="slash-part sp-cat">typography</span><span class="slash-sep">.</span>
+        <span class="slash-part sp-var">label</span><span class="slash-sep">.</span>
+        <span class="slash-part sp-state">size</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6: À éviter full -->
+  <div class="card card-full">
+    <div class="card-tab" style="background: var(--pink);"></div>
+    <span class="card-number">règle 06</span>
+    <div class="card-title" style="color: var(--pink-dark);">Ce qu'il faut absolument éviter 🚫</div>
+    <div class="card-body">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>✗ À ne pas faire</th>
+            <th>✓ Version correcte</th>
+            <th>Pourquoi ?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bad">Button copy 2</td>
+            <td class="good">Button/Ghost</td>
+            <td style="font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--ink-muted);">Non-descriptif, illisible en Dev Mode</td>
+          </tr>
+          <tr>
+            <td class="bad">Component 47</td>
+            <td class="good">InputField/Default</td>
+            <td style="font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--ink-muted);">Auto-nommage Figma → inutile pour les devs</td>
+          </tr>
+          <tr>
+            <td class="bad">_OLD_Button</td>
+            <td class="good">Archiver dans une page séparée</td>
+            <td style="font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--ink-muted);">Les prefixes _ polluent l'Assets panel</td>
+          </tr>
+          <tr>
+            <td class="bad">Btn--primary--FINAL</td>
+            <td class="good">Button/Primary</td>
+            <td style="font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--ink-muted);">Double tiret, majuscules = bruit visuel</td>
+          </tr>
+          <tr>
+            <td class="bad">icon button with shadow</td>
+            <td class="good">Button/Icon</td>
+            <td style="font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--ink-muted);">Les états visuels ne font pas partie du nom</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CARD 7: Instance swap -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--mint);"></div>
+    <span class="card-number">règle 07</span>
+    <div class="card-title" style="color: var(--mint-dark);">Instance Swap property</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">🔄</span>
+        <div class="rule-text">Nommer la propriété avec le <strong>rôle</strong>, pas le contenu<br>
+        <span class="chip chip-good" style="margin-top: 4px; display: inline-block;">leadingIcon</span>
+        <span class="chip chip-good" style="margin-top: 4px; display: inline-block;">avatar</span>
+        </div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📦</span>
+        <div class="rule-text">Pointer vers un <strong>jeu de composants</strong> cohérent (ex. toute la librairie Icon/)</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">💡</span>
+        <div class="rule-text">Le nom du preferred value doit correspondre à la valeur par défaut attendue en code</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 8: Dev Mode tip -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--purple);"></div>
+    <span class="card-number">règle 08</span>
+    <div class="card-title" style="color: var(--purple-dark);">Dev Mode : ce que le dev voit</div>
+    <div class="card-body">
+      Dans le Dev Mode, le dev voit exactement :
+      <div class="rule-row" style="margin-top: 10px;">
+        <span class="rule-icon">🏷️</span>
+        <div class="rule-text"><strong>Le nom du composant</strong> → devient le nom du composant en code</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">⚙️</span>
+        <div class="rule-text"><strong>Les noms de propriétés</strong> → deviennent les props</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">✅</span>
+        <div class="rule-text"><strong>Les valeurs de propriétés</strong> → deviennent les valeurs des props</div>
+      </div>
+      <p style="font-size: 12px; margin-top: 10px; background: #ede9fe; color: #4c1d95; padding: 8px 10px; border-radius: 6px; border-left: 3px solid var(--purple);">
+        Un bon nommage = zéro traduction mentale entre Figma et le code 🚀
+      </p>
+    </div>
+  </div>
+
+  <!-- CARD 9: Checklist -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--yellow);"></div>
+    <span class="card-number">checklist</span>
+    <div class="card-title" style="color: var(--yellow-dark);">Avant de publier dans la lib 📋</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Nom en PascalCase avec slash</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Propriétés en camelCase</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Boolean avec préfixe has/is/show</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Valeurs cohérentes avec le code</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Pas de "copy", "2", "_OLD" dans le nom</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Description renseignée sur le composant parent</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="board-footer">
+  <span class="sticky sticky-y">Studio Meringué ✨</span>
+  <span class="sticky sticky-m" style="transform: rotate(1deg);">Design Systems</span>
+  <span class="sticky sticky-b" style="transform: rotate(-0.5deg);">Figma × DesignOps</span>
+  <span class="footer-note" style="margin-left: auto;">Mis à jour pour Figma Variables &amp; Dev Mode 2025</span>
+</div>
+
+</body>
+</html>

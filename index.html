@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX/UI Starter — Les bases pour débuter</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #18160f;
+  --ink-2: #4a4438;
+  --ink-3: #a09890;
+  --bg: #faf7f2;
+  --white: #ffffff;
+  --accent: #e8421a;
+  --accent-soft: rgba(232,66,26,0.08);
+  --yellow: #f5c842;
+  --blue: #2b5ce6;
+  --mint: #00b87a;
+  --border: rgba(24,22,15,0.1);
+  --shadow-sm: 0 2px 8px rgba(24,22,15,0.07);
+  --shadow-md: 0 8px 32px rgba(24,22,15,0.1);
+  --shadow-lg: 0 20px 60px rgba(24,22,15,0.14);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(250,247,242,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.7} }
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 14px; font-weight: 500;
+  color: var(--ink-2); text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--ink); color: white;
+  font-size: 13px; font-weight: 700;
+  padding: 9px 20px; border-radius: 6px;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.nav-cta:hover { opacity: 0.8; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  padding: 80px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-left {
+  padding: 60px 56px 80px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative lines */
+.hero-line {
+  position: absolute;
+  background: var(--border);
+}
+.hero-line-h { width: 100%; height: 1px; left: 0; }
+.hero-line-h.top { top: 140px; }
+.hero-line-h.bottom { bottom: 60px; }
+.hero-line-v { width: 1px; height: 100%; top: 0; }
+.hero-line-v.left { left: 48px; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent);
+  padding: 6px 14px;
+  border: 1.5px solid rgba(232,66,26,.25);
+  border-radius: 4px;
+  margin-bottom: 32px;
+  animation: slideIn .5s ease both;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(52px, 5.5vw, 80px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.03em;
+  margin-bottom: 28px;
+  animation: slideIn .5s .1s ease both;
+}
+.hero-title .italic { font-style: italic; font-weight: 300; color: var(--accent); }
+.hero-title .block { display: block; }
+.hero-title .underline-word {
+  position: relative; display: inline-block;
+}
+.hero-title .underline-word::after {
+  content: '';
+  position: absolute; bottom: 2px; left: 0; right: 0;
+  height: 4px;
+  background: var(--yellow);
+  border-radius: 2px;
+  z-index: -1;
+}
+
+.hero-sub {
+  font-size: 17px; font-weight: 300; line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 440px;
+  margin-bottom: 40px;
+  animation: slideIn .5s .2s ease both;
+}
+
+.hero-buttons {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 56px;
+  animation: slideIn .5s .3s ease both;
+}
+.btn-dark {
+  background: var(--ink); color: white;
+  font-size: 14px; font-weight: 700;
+  padding: 14px 28px; border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-dark:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-ghost {
+  background: transparent; color: var(--ink);
+  font-size: 14px; font-weight: 700;
+  padding: 14px 28px; border-radius: 6px;
+  border: 1.5px solid var(--border);
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  animation: slideIn .5s .4s ease both;
+}
+.stat-val {
+  font-family: 'Fraunces', serif;
+  font-size: 38px; font-weight: 900;
+  color: var(--ink); line-height: 1;
+}
+.stat-label { font-size: 12px; color: var(--ink-3); font-weight: 400; margin-top: 4px; }
+
+/* Hero right — stacked cards preview */
+.hero-right {
+  height: 100%;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  padding: 80px 40px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.hero-right-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-cards-stack {
+  position: relative;
+  width: 320px; height: 420px;
+}
+.hc {
+  position: absolute;
+  width: 280px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+.hc:hover { transform: none !important; }
+.hc-1 {
+  background: #fffef8;
+  top: 0; left: 40px;
+  transform: rotate(-6deg);
+  animation: floatA 5s ease-in-out infinite;
+}
+.hc-2 {
+  background: #fffef8;
+  top: 60px; left: 20px;
+  transform: rotate(-1deg);
+  animation: floatB 6s ease-in-out infinite;
+}
+.hc-3 {
+  background: #fffef8;
+  top: 120px; left: 0px;
+  transform: rotate(3deg);
+  animation: floatC 7s ease-in-out infinite;
+}
+@keyframes floatA { 0%,100%{transform:rotate(-6deg) translateY(0)} 50%{transform:rotate(-6deg) translateY(-6px)} }
+@keyframes floatB { 0%,100%{transform:rotate(-1deg) translateY(0)} 50%{transform:rotate(-1deg) translateY(-4px)} }
+@keyframes floatC { 0%,100%{transform:rotate(3deg) translateY(0)} 50%{transform:rotate(3deg) translateY(-8px)} }
+
+.hc-tab { height: 5px; border-radius: 3px 3px 0 0; margin: -20px -20px 14px; }
+.hc-num { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9c9890; margin-bottom: 4px; }
+.hc-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: #1a1814; margin-bottom: 10px; }
+.hc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.hc-chip {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 3px;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TICKER BAND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.ticker {
+  background: var(--accent);
+  color: white;
+  overflow: hidden;
+  padding: 14px 0;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 0;
+  animation: ticker 20s linear infinite;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 0 32px;
+}
+.ticker-sep { opacity: .4; font-size: 16px; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FICHES SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.fiches-section {
+  padding: 100px 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-kicker {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-kicker::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--accent);
+  display: inline-block;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900; line-height: 1.02;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; font-weight: 300;
+  color: var(--ink-2); line-height: 1.65;
+  max-width: 480px;
+  margin-bottom: 56px;
+}
+
+.fiches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Fiche card */
+.fiche-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fiche-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.fiche-thumb {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.fiche-thumb-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+.fiche-thumb-mockup {
+  width: 100%;
+  background: #fffef8;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.12);
+  transform: scale(.85);
+  transform-origin: top center;
+}
+.thumb-tab { height: 4px; border-radius: 2px; margin-bottom: 10px; }
+.thumb-row { height: 6px; background: rgba(0,0,0,.07); border-radius: 3px; margin-bottom: 5px; }
+.thumb-row.short { width: 60%; }
+.thumb-row.shorter { width: 40%; }
+.thumb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.thumb-block { height: 36px; border-radius: 4px; }
+
+.fiche-badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+.fiche-num-pill {
+  position: absolute; top: 12px; left: 12px;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 900;
+  color: white;
+}
+
+.fiche-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.fiche-title {
+  font-family: 'Fraunces', serif;
+  font-size: 21px; font-weight: 700;
+  color: var(--ink); margin-bottom: 8px; line-height: 1.2;
+}
+.fiche-desc {
+  font-size: 13.5px; font-weight: 300;
+  color: var(--ink-2); line-height: 1.65;
+  flex: 1; margin-bottom: 16px;
+}
+.fiche-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.ftag {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+}
+.fiche-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 16px; border-top: 1px solid var(--border);
+}
+.fiche-meta { font-size: 12px; color: var(--ink-3); }
+.open-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 700;
+  color: white;
+  padding: 8px 16px; border-radius: 6px;
+  text-decoration: none;
+  transition: opacity .15s, transform .15s;
+}
+.open-btn:hover { opacity: .85; transform: translateX(2px); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CONCEPTS (dark)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.concepts {
+  background: var(--ink);
+  padding: 100px 48px;
+}
+.concepts-inner { max-width: 1280px; margin: 0 auto; }
+.concepts .section-kicker { color: var(--yellow); }
+.concepts .section-kicker::before { background: var(--yellow); }
+.concepts .section-title { color: white; }
+.concepts .section-sub { color: rgba(255,255,255,.45); }
+
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.concept-cell {
+  background: rgba(255,255,255,.03);
+  padding: 28px 24px;
+  border-right: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: background .2s;
+}
+.concept-cell:hover { background: rgba(255,255,255,.07); }
+.concept-cell:nth-child(4n) { border-right: none; }
+.concept-cell:nth-last-child(-n+4) { border-bottom: none; }
+.c-icon { font-size: 26px; margin-bottom: 12px; display: block; }
+.c-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px; font-weight: 700;
+  color: white; margin-bottom: 8px;
+}
+.c-desc {
+  font-size: 12.5px; font-weight: 300;
+  color: rgba(255,255,255,.45); line-height: 1.6;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PARCOURS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.parcours {
+  padding: 100px 48px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.steps { margin-top: 8px; }
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  padding-bottom: 0;
+  position: relative;
+}
+.step:not(:last-child) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.step-connector {
+  display: flex; flex-direction: column; align-items: center;
+}
+.step-num {
+  width: 52px; height: 52px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 900; color: white;
+  flex-shrink: 0; z-index: 1;
+}
+.step-line {
+  width: 2px; flex: 1; min-height: 40px;
+  background: var(--border);
+  margin: 8px 0;
+}
+.step:last-child .step-line { display: none; }
+
+.step-content { padding-bottom: 40px; padding-top: 6px; }
+.step:last-child .step-content { padding-bottom: 0; }
+.step-week {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 6px;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--ink); margin-bottom: 10px;
+}
+.step-text {
+  font-size: 14px; font-weight: 300;
+  color: var(--ink-2); line-height: 1.75; margin-bottom: 16px;
+}
+.step-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700;
+  padding: 8px 16px; border-radius: 6px;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.step-link:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer {
+  background: var(--ink);
+  padding: 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.footer-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 700; color: white;
+}
+.footer-brand span { color: var(--accent); font-style: italic; }
+.footer-center { font-size: 13px; color: rgba(255,255,255,.35); text-align: center; }
+.footer-pill {
+  font-size: 12px; font-weight: 700;
+  color: rgba(255,255,255,.45);
+  border: 1px solid rgba(255,255,255,.12);
+  padding: 6px 14px; border-radius: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-dot"></span>
+    UX/UI Starter
+  </a>
+  <ul class="nav-links">
+    <li><a href="#fiches">Fiches</a></li>
+    <li><a href="#concepts">Concepts</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+  </ul>
+  <a href="#fiches" class="nav-cta">Voir les fiches →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-line hero-line-h top"></div>
+    <div class="hero-line hero-line-v left"></div>
+
+    <div class="hero-tag">✦ Pour les designers en devenir</div>
+
+    <h1 class="hero-title">
+      <span class="block">Apprends</span>
+      <span class="block italic">l'UX/UI</span>
+      <span class="block">par la <span class="underline-word">pratique</span></span>
+    </h1>
+
+    <p class="hero-sub">3 fiches de référence pour maîtriser les fondamentaux du design d'interface — des lois UX jusqu'à Figma.</p>
+
+    <div class="hero-buttons">
+      <a href="#fiches" class="btn-dark">Explorer les fiches →</a>
+      <a href="#parcours" class="btn-ghost">Suivre le parcours</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">3</div>
+        <div class="stat-label">fiches de référence</div>
+      </div>
+      <div>
+        <div class="stat-val">50+</div>
+        <div class="stat-label">concepts couverts</div>
+      </div>
+      <div>
+        <div class="stat-val">100%</div>
+        <div class="stat-label">pratique Figma</div>
+      </div>
+    </div>
+    <div class="hero-line hero-line-h bottom"></div>
+  </div>
+
+  <!-- Hero right — flottantes cards -->
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-cards-stack">
+
+      <div class="hc hc-1">
+        <div class="hc-tab" style="background:#93c5fd; margin:-20px -20px 12px;border-radius:12px 12px 0 0;"></div>
+        <div class="hc-num">fiche 01</div>
+        <div class="hc-title">Essentiels UX/UI & Figma</div>
+        <div class="hc-chips">
+          <span class="hc-chip" style="background:#dbeafe;color:#1e3a8a;">Lois UX</span>
+          <span class="hc-chip" style="background:#ede9fe;color:#4c1d95;">Principes UI</span>
+          <span class="hc-chip" style="background:#dcfce7;color:#14532d;">Figma</span>
+        </div>
+      </div>
+
+      <div class="hc hc-2">
+        <div class="hc-tab" style="background:#7de8c8; margin:-20px -20px 12px;border-radius:12px 12px 0 0;"></div>
+        <div class="hc-num">fiche 02</div>
+        <div class="hc-title">Atomic Design sur Figma</div>
+        <div class="hc-chips">
+          <span class="hc-chip" style="background:#ccfbf1;color:#134e4a;">Atomes</span>
+          <span class="hc-chip" style="background:#fef9c3;color:#713f12;">Librairie</span>
+          <span class="hc-chip" style="background:#ffe4e6;color:#9f1239;">Tokens</span>
+        </div>
+      </div>
+
+      <div class="hc hc-3">
+        <div class="hc-tab" style="background:#ffb347; margin:-20px -20px 12px;border-radius:12px 12px 0 0;"></div>
+        <div class="hc-num">fiche 03</div>
+        <div class="hc-title">Nommage des composants</div>
+        <div class="hc-chips">
+          <span class="hc-chip" style="background:#ffedd5;color:#7c2d12;">Nommage</span>
+          <span class="hc-chip" style="background:#d1fae5;color:#065f46;">Dev Mode</span>
+          <span class="hc-chip" style="background:#dbeafe;color:#1e3a8a;">DesignOps</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <!-- dupliqué pour boucle infinie -->
+    <span class="ticker-item">🧠 Lois UX <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎨 Hiérarchie visuelle <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🧬 Atomic Design <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚙️ Auto Layout <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🏷️ Nommage Figma <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">♿ Accessibilité WCAG <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎛️ Design Tokens <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">📦 Handoff dev <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🚀 DesignOps <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🧠 Lois UX <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎨 Hiérarchie visuelle <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🧬 Atomic Design <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚙️ Auto Layout <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🏷️ Nommage Figma <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">♿ Accessibilité WCAG <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎛️ Design Tokens <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">📦 Handoff dev <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🚀 DesignOps <span class="ticker-sep">·</span></span>
+  </div>
+</div>
+
+<!-- FICHES -->
+<section class="fiches-section" id="fiches">
+  <div class="section-kicker">Les ressources</div>
+  <h2 class="section-title">3 fiches pour tout<br>comprendre</h2>
+  <p class="section-sub">Des références visuelles à garder sous la main. Clique sur une fiche pour l'ouvrir en plein écran.</p>
+
+  <div class="fiches-grid">
+
+    <!-- Fiche 1 -->
+    <div class="fiche-card">
+      <div class="fiche-thumb" style="background: linear-gradient(135deg,#e0eeff 0%,#f0f7ff 100%);">
+        <div class="fiche-thumb-bg">
+          <div class="fiche-thumb-mockup">
+            <div class="thumb-tab" style="background:#93c5fd;"></div>
+            <div class="thumb-row"></div>
+            <div class="thumb-row short"></div>
+            <div class="thumb-grid">
+              <div class="thumb-block" style="background:#dbeafe;"></div>
+              <div class="thumb-block" style="background:#ede9fe;"></div>
+              <div class="thumb-block" style="background:#dcfce7;"></div>
+              <div class="thumb-block" style="background:#ffedd5;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fiche-badge" style="background:rgba(59,108,240,.1);color:#1d5fa8;">⭐ Commencer ici</div>
+        <div class="fiche-num-pill" style="background:#2b5ce6;">1</div>
+      </div>
+      <div class="fiche-body">
+        <div class="fiche-title">Essentiels UX/UI & Figma</div>
+        <div class="fiche-desc">Lois UX (Fitts, Hick, Miller…), principes visuels, typographie, espacement base‑8, couleurs, raccourcis Figma et handoff dev.</div>
+        <div class="fiche-tags">
+          <span class="ftag" style="background:#dbeafe;color:#1e3a8a;">Lois UX</span>
+          <span class="ftag" style="background:#ede9fe;color:#4c1d95;">Principes UI</span>
+          <span class="ftag" style="background:#dcfce7;color:#14532d;">Figma</span>
+          <span class="ftag" style="background:#ffedd5;color:#7c2d12;">a11y</span>
+        </div>
+        <div class="fiche-footer">
+          <span class="fiche-meta">5 sections · 15 concepts</span>
+          <a href="essentiels-uxui-figma.html" target="_blank" class="open-btn" style="background:#2b5ce6;">Ouvrir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fiche 2 -->
+    <div class="fiche-card">
+      <div class="fiche-thumb" style="background: linear-gradient(135deg,#e0fff5 0%,#f0fff9 100%);">
+        <div class="fiche-thumb-bg">
+          <div class="fiche-thumb-mockup">
+            <div class="thumb-tab" style="background:#7de8c8;"></div>
+            <div class="thumb-row"></div>
+            <div class="thumb-row short"></div>
+            <div style="display:flex;gap:5px;margin-top:8px;">
+              <div style="flex:1;height:28px;background:#ccfbf1;border-radius:4px;"></div>
+              <div style="flex:1;height:28px;background:#fef9c3;border-radius:4px;"></div>
+              <div style="flex:1;height:28px;background:#ffedd5;border-radius:4px;"></div>
+              <div style="flex:1;height:28px;background:#ede9fe;border-radius:4px;"></div>
+              <div style="flex:1;height:28px;background:#ffe4e6;border-radius:4px;"></div>
+            </div>
+            <div class="thumb-grid" style="margin-top:6px;">
+              <div class="thumb-block" style="background:#ccfbf1;"></div>
+              <div class="thumb-block" style="background:#fef9c3;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fiche-badge" style="background:rgba(0,184,122,.1);color:#065f46;">🧬 Architecture</div>
+        <div class="fiche-num-pill" style="background:#00b87a;">2</div>
+      </div>
+      <div class="fiche-body">
+        <div class="fiche-title">Atomic Design sur Figma</div>
+        <div class="fiche-desc">Structurer sa librairie selon la méthode Brad Frost — des atomes indivisibles jusqu'aux pages avec vrai contenu.</div>
+        <div class="fiche-tags">
+          <span class="ftag" style="background:#ccfbf1;color:#134e4a;">Atomic Design</span>
+          <span class="ftag" style="background:#fef9c3;color:#713f12;">Librairie</span>
+          <span class="ftag" style="background:#ede9fe;color:#4c1d95;">Components</span>
+          <span class="ftag" style="background:#ffe4e6;color:#9f1239;">Tokens</span>
+        </div>
+        <div class="fiche-footer">
+          <span class="fiche-meta">5 niveaux · 9 règles</span>
+          <a href="atomic-design-figjam.html" target="_blank" class="open-btn" style="background:#00b87a;">Ouvrir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fiche 3 -->
+    <div class="fiche-card">
+      <div class="fiche-thumb" style="background: linear-gradient(135deg,#fff8e8 0%,#fffbf0 100%);">
+        <div class="fiche-thumb-bg">
+          <div class="fiche-thumb-mockup">
+            <div class="thumb-tab" style="background:#ffb347;"></div>
+            <div class="thumb-row"></div>
+            <div class="thumb-row shorter"></div>
+            <div class="thumb-grid" style="margin-top:8px;">
+              <div class="thumb-block" style="background:#fde8e8;"></div>
+              <div class="thumb-block" style="background:#d1fae5;"></div>
+              <div class="thumb-block" style="background:#dbeafe;"></div>
+              <div class="thumb-block" style="background:#ffedd5;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fiche-badge" style="background:rgba(255,179,71,.15);color:#b85f00;">🏷️ Nommage</div>
+        <div class="fiche-num-pill" style="background:#e8421a;">3</div>
+      </div>
+      <div class="fiche-body">
+        <div class="fiche-title">Nommage des composants Figma</div>
+        <div class="fiche-desc">Conventions slash, PascalCase, camelCase, préfixes Boolean — pour que les devs comprennent la librairie sans explication.</div>
+        <div class="fiche-tags">
+          <span class="ftag" style="background:#fde8e8;color:#9b1c1c;">Dev Mode</span>
+          <span class="ftag" style="background:#dbeafe;color:#1e3a8a;">Nommage</span>
+          <span class="ftag" style="background:#d1fae5;color:#065f46;">Conventions</span>
+          <span class="ftag" style="background:#ffedd5;color:#7c2d12;">DesignOps</span>
+        </div>
+        <div class="fiche-footer">
+          <span class="fiche-meta">8 règles · checklist</span>
+          <a href="figjam-naming-conventions.html" target="_blank" class="open-btn" style="background:#e8421a;">Ouvrir →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section class="concepts" id="concepts">
+  <div class="concepts-inner">
+    <div class="section-kicker">Ce que tu vas apprendre</div>
+    <h2 class="section-title">Les piliers du design UI</h2>
+    <p class="section-sub">Tout ce qu'un designer junior doit maîtriser avant de postuler.</p>
+    <div class="concepts-grid">
+      <div class="concept-cell">
+        <span class="c-icon">🧠</span>
+        <div class="c-title">Psychologie UX</div>
+        <div class="c-desc">Lois de Fitts, Hick, Miller, Peak-end rule — comprendre comment les utilisateurs prennent leurs décisions.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">🎨</span>
+        <div class="c-title">Principes visuels</div>
+        <div class="c-desc">Hiérarchie, contraste, typographie, espacement base-8, règle 60-30-10 pour les couleurs.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">🧬</span>
+        <div class="c-title">Atomic Design</div>
+        <div class="c-desc">Structurer une librairie du plus petit atome jusqu'à la page complète, sans jamais sauter de niveau.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">⚙️</span>
+        <div class="c-title">Figma avancé</div>
+        <div class="c-desc">Auto Layout, Components, Variants, Variables, Tokens Studio, Dev Mode — les outils pros.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">🏷️</span>
+        <div class="c-title">Nommage</div>
+        <div class="c-desc">Conventions PascalCase et slash pour une collaboration fluide avec les développeurs, zéro friction.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">♿</span>
+        <div class="c-title">Accessibilité</div>
+        <div class="c-desc">WCAG AA/AAA, contrastes, navigation clavier, rôles ARIA — concevoir pour tous.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">📦</span>
+        <div class="c-title">Handoff dev</div>
+        <div class="c-desc">Préparer ses livrables pour que le dev puisse tout implémenter sans aller-retours inutiles.</div>
+      </div>
+      <div class="concept-cell">
+        <span class="c-icon">🚀</span>
+        <div class="c-title">DesignOps</div>
+        <div class="c-desc">Design tokens, pipeline Storybook, synchronisation design-code — penser en système.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section class="parcours" id="parcours">
+  <div class="section-kicker">Par où commencer ?</div>
+  <h2 class="section-title">Le parcours recommandé</h2>
+  <p class="section-sub">Suis ces étapes dans l'ordre pour construire des bases vraiment solides.</p>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-connector">
+        <div class="step-num" style="background:#2b5ce6;">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-week">Semaine 1</div>
+        <div class="step-title">Les fondamentaux UX & UI</div>
+        <div class="step-text">Commence par les lois psychologiques qui guident toutes les décisions de design. Apprends la hiérarchie visuelle, les bases de la couleur et de la typographie. Tu auras une grille de lecture critique sur toutes les interfaces que tu croiseras.</div>
+        <a href="essentiels-uxui-figma.html" target="_blank" class="step-link" style="background:#dbeafe;color:#1e3a8a;">📄 Fiche Essentiels UX/UI →</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-connector">
+        <div class="step-num" style="background:#00b87a;">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-week">Semaine 2</div>
+        <div class="step-title">Structurer sa librairie Figma</div>
+        <div class="step-text">Une fois les bases visuelles acquises, plonge dans l'Atomic Design. Savoir décomposer une interface en niveaux est la compétence qui différencie les designers juniors des profils seniors recherchés en DesignOps.</div>
+        <a href="atomic-design-figjam.html" target="_blank" class="step-link" style="background:#ccfbf1;color:#134e4a;">📄 Fiche Atomic Design →</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-connector">
+        <div class="step-num" style="background:#e8421a;">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-week">Semaine 3</div>
+        <div class="step-title">Nommer pour collaborer</div>
+        <div class="step-text">Le nommage est souvent négligé — c'est pourtant ce qui rend une librairie réellement utilisable en équipe. Maîtriser les conventions Figma te donnera un profil directement opérationnel dès le premier jour.</div>
+        <a href="figjam-naming-conventions.html" target="_blank" class="step-link" style="background:#ffedd5;color:#7c2d12;">📄 Fiche Nommage →</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-connector">
+        <div class="step-num" style="background:#a09890;">4</div>
+      </div>
+      <div class="step-content">
+        <div class="step-week">Ensuite</div>
+        <div class="step-title">Pratiquer sur de vrais projets</div>
+        <div class="step-text">Crée un Design System complet pour une application fictive en appliquant les 3 fiches simultanément. Partage-le sur Behance ou dans ton portfolio — c'est exactement ce que les recruteurs cherchent chez un designer junior ambitieux.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">UX/UI <span>Starter</span></div>
+  <div class="footer-center">Créé avec ❤️ par Studio Meringué · Ressources pour designers en formation · 2025</div>
+  <div class="footer-pill">Figma · DesignOps · UX/UI</div>
+</footer>
+
+</body>
+</html>

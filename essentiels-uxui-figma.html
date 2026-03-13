@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essentiels UX/UI & Figma</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #2d2923;
+    --ink-muted: #7a7060;
+    --yellow: #fde84e;
+    --yellow-dark: #c9b500;
+    --pink: #ff8fab;
+    --pink-dark: #c9405e;
+    --mint: #7de8c8;
+    --mint-dark: #1a9c72;
+    --blue: #93c5fd;
+    --blue-dark: #1d5fa8;
+    --orange: #ffb347;
+    --orange-dark: #b85f00;
+    --purple: #c4b5fd;
+    --purple-dark: #5b21b6;
+    --red: #fca5a5;
+    --red-dark: #991b1b;
+    --green: #86efac;
+    --green-dark: #14532d;
+    --peach: #fed7aa;
+    --peach-dark: #9a3412;
+    --white: #fffef8;
+    --shadow: rgba(60,50,30,0.13);
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #ffffff;
+    min-height: 100vh;
+    padding: 40px 32px 60px;
+    color: var(--ink);
+  }
+
+  /* ── Header ── */
+  .board-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .board-title {
+    font-family: 'Caveat', cursive;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    transform: rotate(-0.5deg);
+  }
+  .board-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .badge-figjam {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 8px;
+  }
+  .divider-line {
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 8px, transparent 8px, transparent 16px);
+    opacity: 0.18;
+    margin-bottom: 32px;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 1200px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, rgba(60,50,30,0.15) 0px, rgba(60,50,30,0.15) 6px, transparent 6px, transparent 12px);
+  }
+
+  /* ── Grid ── */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin-bottom: 36px;
+  }
+  .board-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin-bottom: 36px;
+  }
+  .board-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin-bottom: 36px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 22px 20px 20px;
+    box-shadow: 4px 4px 0 rgba(60,50,30,0.1), 0 2px 12px var(--shadow);
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 8px 0 rgba(60,50,30,0.12), 0 4px 20px var(--shadow);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -11px; left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 56px; height: 22px;
+    background: rgba(253,232,78,0.7);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .card:nth-child(2n)::before { background: rgba(147,197,253,0.7); transform: translateX(-50%) rotate(1.5deg); }
+  .card:nth-child(3n)::before { background: rgba(125,232,200,0.65); transform: translateX(-50%) rotate(-1deg); }
+  .card:nth-child(4n)::before { background: rgba(255,179,71,0.6); transform: translateX(-50%) rotate(2deg); }
+  .card:nth-child(5n)::before { background: rgba(196,181,253,0.65); transform: translateX(-50%) rotate(-1.5deg); }
+
+  .card-tab {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    border-radius: 4px 4px 0 0;
+  }
+  .card-number {
+    font-family: 'Caveat', cursive;
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+    display: block;
+  }
+  .card-title {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .card-body {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .card-wide { grid-column: span 2; }
+  .card-full { grid-column: span 3; }
+  .card-full-4 { grid-column: span 4; }
+
+  /* ── Rule rows ── */
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1.5px dashed rgba(60,50,30,0.1);
+  }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .rule-text { font-size: 13px; line-height: 1.5; }
+  .rule-text strong { font-weight: 800; }
+
+  /* ── Chips ── */
+  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .chip {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .chip-blue   { background: #dbeafe; color: #1e3a8a; }
+  .chip-mint   { background: #ccfbf1; color: #134e4a; }
+  .chip-orange { background: #ffedd5; color: #7c2d12; }
+  .chip-purple { background: #ede9fe; color: #4c1d95; }
+  .chip-red    { background: #ffe4e6; color: #9f1239; }
+  .chip-yellow { background: #fef9c3; color: #713f12; }
+  .chip-green  { background: #dcfce7; color: #14532d; }
+  .chip-gray   { background: #f1efe8; color: #57534e; }
+  .chip-good   { background: #d1fae5; color: #065f46; }
+  .chip-bad    { background: #fde8e8; color: #9b1c1c; text-decoration: line-through; }
+  .chip-pink   { background: #fce7f3; color: #9d174d; }
+
+  /* ── Code block ── */
+  .code-block {
+    background: #f8f7f2;
+    border: 1.5px dashed rgba(60,50,30,0.18);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+
+  /* ── Loi block ── */
+  .loi-block {
+    background: #f8f7f2;
+    border-left: 3px solid;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .loi-name {
+    font-weight: 800;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .loi-desc { color: var(--ink-muted); font-size: 12px; }
+
+  /* ── Table compare ── */
+  .compare { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+  .compare th {
+    text-align: left; padding: 5px 8px;
+    font-weight: 800; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    border-bottom: 1.5px solid rgba(60,50,30,0.12);
+  }
+  .compare td {
+    padding: 7px 8px;
+    border-bottom: 1px dashed rgba(60,50,30,0.1);
+    font-size: 12.5px;
+    line-height: 1.4;
+    vertical-align: top;
+  }
+  .compare tr:last-child td { border-bottom: none; }
+  .compare td:first-child { font-weight: 700; }
+  .compare td.muted { color: var(--ink-muted); font-size: 12px; }
+
+  /* ── Footer ── */
+  .board-footer {
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .sticky {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 2px 2px 0 rgba(60,50,30,0.1);
+    white-space: nowrap;
+  }
+  .sticky-y { background: var(--yellow); transform: rotate(-1deg); }
+  .sticky-m { background: var(--mint);   transform: rotate(1deg); }
+  .sticky-b { background: var(--blue);   transform: rotate(-0.5deg); }
+  .sticky-p { background: var(--purple); transform: rotate(1.2deg); }
+  .footer-note {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: var(--ink-muted);
+    margin-left: auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="board-header">
+  <div>
+    <div class="board-title">Essentiels UX/UI & Figma 🎨</div>
+    <div class="board-subtitle">Tout ce qu'il faut maîtriser pour designer des interfaces qui fonctionnent</div>
+  </div>
+  <div class="badge-figjam">Référence · 2025</div>
+</div>
+<div class="divider-line"></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 1 — FONDAMENTAUX UX
+════════════════════════════════════════════ -->
+<div class="section-label">🧠 Fondamentaux UX</div>
+<div class="board">
+
+  <!-- Lois UX -->
+  <div class="card card-wide">
+    <div class="card-tab" style="background: var(--blue);"></div>
+    <span class="card-number">incontournables</span>
+    <div class="card-title" style="color: var(--blue-dark);">Les lois UX à connaître</div>
+    <div class="card-body">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px;">
+        <div>
+          <div class="loi-block" style="border-color: #3b82f6;">
+            <div class="loi-name">Loi de Fitts</div>
+            <div class="loi-desc">Plus une cible est grande et proche, plus elle est facile à atteindre. → CTA larges et accessibles.</div>
+          </div>
+          <div class="loi-block" style="border-color: #8b5cf6;">
+            <div class="loi-name">Loi de Hick</div>
+            <div class="loi-desc">Plus il y a de choix, plus la décision est lente. → Réduire les options affichées.</div>
+          </div>
+          <div class="loi-block" style="border-color: #ec4899;">
+            <div class="loi-name">Loi de Miller</div>
+            <div class="loi-desc">La mémoire de travail retient 7 ± 2 éléments. → Grouper l'info par chunks.</div>
+          </div>
+        </div>
+        <div>
+          <div class="loi-block" style="border-color: #14b8a6;">
+            <div class="loi-name">Effet de Jakob</div>
+            <div class="loi-desc">Les utilisateurs préfèrent les interfaces qui ressemblent à ce qu'ils connaissent. → Respecter les conventions.</div>
+          </div>
+          <div class="loi-block" style="border-color: #f97316;">
+            <div class="loi-name">Loi de proximité</div>
+            <div class="loi-desc">Les éléments proches semblent liés. → Espacer les groupes, resserrer l'intragroupe.</div>
+          </div>
+          <div class="loi-block" style="border-color: #eab308;">
+            <div class="loi-name">Peak-end rule</div>
+            <div class="loi-desc">L'utilisateur se souvient du pic émotionnel et de la fin. → Soigner onboarding et succès.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process UX -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--mint);"></div>
+    <span class="card-number">process</span>
+    <div class="card-title" style="color: var(--mint-dark);">Double Diamant</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">🔍</span>
+        <div class="rule-text"><strong>Discover</strong> — recherche utilisateur, interviews, observations</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🎯</span>
+        <div class="rule-text"><strong>Define</strong> — synthèse, personas, How Might We</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">💡</span>
+        <div class="rule-text"><strong>Develop</strong> — idéation, wireframes, prototypes</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">✅</span>
+        <div class="rule-text"><strong>Deliver</strong> — tests utilisateurs, itération, livraison</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 2 — PRINCIPES UI
+════════════════════════════════════════════ -->
+<div class="section-label">🎨 Principes UI</div>
+<div class="board-4">
+
+  <!-- Hiérarchie visuelle -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--purple);"></div>
+    <span class="card-number">principe 01</span>
+    <div class="card-title" style="color: var(--purple-dark);">Hiérarchie visuelle</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">📏</span>
+        <div class="rule-text"><strong>Taille</strong> — le plus grand attire l'œil en premier</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🎨</span>
+        <div class="rule-text"><strong>Contraste</strong> — fort = important, faible = secondaire</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📍</span>
+        <div class="rule-text"><strong>Position</strong> — haut gauche = priorité (lecture F)</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">⬜</span>
+        <div class="rule-text"><strong>Espace blanc</strong> — respiration = importance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Couleurs -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--pink);"></div>
+    <span class="card-number">principe 02</span>
+    <div class="card-title" style="color: var(--pink-dark);">Couleurs & contraste</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">♿</span>
+        <div class="rule-text"><strong>WCAG AA</strong> — ratio 4.5:1 min pour le texte normal</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🎯</span>
+        <div class="rule-text"><strong>60-30-10</strong> — couleur principale / secondaire / accent</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🚦</span>
+        <div class="rule-text">Rouge = erreur · Vert = succès · Orange = warning</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🌗</span>
+        <div class="rule-text">Toujours prévoir un mode clair <strong>ET</strong> sombre</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typographie -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--orange);"></div>
+    <span class="card-number">principe 03</span>
+    <div class="card-title" style="color: var(--orange-dark);">Typographie</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">📐</span>
+        <div class="rule-text"><strong>Scale</strong> — 12 / 14 / 16 / 20 / 24 / 32 / 40px</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📖</span>
+        <div class="rule-text"><strong>Line-height</strong> — 1.4–1.6 pour le body, 1.1–1.2 pour les titres</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">✍️</span>
+        <div class="rule-text">Max <strong>2 familles</strong> de polices par interface</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📏</span>
+        <div class="rule-text">Largeur de ligne idéale : <strong>60–80 caractères</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Espacement -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--yellow);"></div>
+    <span class="card-number">principe 04</span>
+    <div class="card-title" style="color: var(--yellow-dark);">Espacement & grille</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">🔢</span>
+        <div class="rule-text"><strong>Base 8px</strong> — multiples de 8 pour tous les espacements</div>
+      </div>
+      <div class="code-block">
+        4 · 8 · 12 · 16 · 24 · 32 · 48 · 64
+      </div>
+      <div class="rule-row" style="margin-top: 8px;">
+        <span class="rule-icon">📐</span>
+        <div class="rule-text"><strong>Grille 12 colonnes</strong> — gouttière 16 ou 24px</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 3 — FIGMA ESSENTIELS
+════════════════════════════════════════════ -->
+<div class="section-label">⚙️ Figma — outils & raccourcis</div>
+<div class="board">
+
+  <!-- Raccourcis clés -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--blue);"></div>
+    <span class="card-number">must-know</span>
+    <div class="card-title" style="color: var(--blue-dark);">Raccourcis essentiels ⌨️</div>
+    <div class="card-body">
+      <div class="code-block">
+        <div><strong>A</strong> — Frame &nbsp;&nbsp; <strong>R</strong> — Rectangle</div>
+        <div><strong>T</strong> — Texte &nbsp;&nbsp; <strong>L</strong> — Ligne</div>
+        <div><strong>V</strong> — Sélection &nbsp;&nbsp; <strong>K</strong> — Scale</div>
+        <div><strong>Cmd+G</strong> — Grouper</div>
+        <div><strong>Cmd+Alt+G</strong> — Frame selection</div>
+        <div><strong>Cmd+Shift+H/V</strong> — Flip</div>
+        <div><strong>Alt+drag</strong> — Dupliquer</div>
+        <div><strong>Cmd+D</strong> — Dupliquer en place</div>
+        <div><strong>Cmd+/</strong> — Quick actions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto Layout -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--mint);"></div>
+    <span class="card-number">fondation</span>
+    <div class="card-title" style="color: var(--mint-dark);">Auto Layout</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">⌨️</span>
+        <div class="rule-text"><strong>Shift+A</strong> — ajouter un Auto Layout</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">↔️</span>
+        <div class="rule-text"><strong>Direction</strong> — horizontal / vertical / wrap</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📦</span>
+        <div class="rule-text"><strong>Hug</strong> — s'adapte au contenu</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">↔️</span>
+        <div class="rule-text"><strong>Fill</strong> — prend tout l'espace disponible</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📏</span>
+        <div class="rule-text"><strong>Fixed</strong> — taille fixe définie manuellement</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Components & Variants -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--purple);"></div>
+    <span class="card-number">composants</span>
+    <div class="card-title" style="color: var(--purple-dark);">Components & Variants</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">⌨️</span>
+        <div class="rule-text"><strong>Cmd+Alt+K</strong> — créer un composant</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🔁</span>
+        <div class="rule-text"><strong>Variants</strong> — regrouper les états d'un même composant</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">⚙️</span>
+        <div class="rule-text"><strong>Component Properties</strong> — Boolean / Text / Instance Swap</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🔗</span>
+        <div class="rule-text">Toujours travailler avec des <strong>instances</strong>, jamais copier le maître</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 4 — VARIABLES & TOKENS
+════════════════════════════════════════════ -->
+<div class="section-label">🎛️ Variables Figma & Design Tokens</div>
+<div class="board">
+
+  <!-- Variables -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--orange);"></div>
+    <span class="card-number">variables</span>
+    <div class="card-title" style="color: var(--orange-dark);">Variables Figma</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">🎨</span>
+        <div class="rule-text"><strong>Color</strong> — couleurs du design system</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🔢</span>
+        <div class="rule-text"><strong>Number</strong> — espacements, radius, tailles</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">✏️</span>
+        <div class="rule-text"><strong>String</strong> — contenu textuel dynamique</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text"><strong>Boolean</strong> — afficher / cacher des éléments</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🌗</span>
+        <div class="rule-text"><strong>Modes</strong> — light / dark / brand en un clic</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokens Studio -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--yellow);"></div>
+    <span class="card-number">tokens studio</span>
+    <div class="card-title" style="color: var(--yellow-dark);">Structure des tokens</div>
+    <div class="card-body">
+      Structure à 3 niveaux pour l'export CSS/JS :
+      <div class="code-block">
+        color.brand.primary → #6366F1<br>
+        color.button.bg → {color.brand.primary}<br>
+        spacing.component.md → 16<br>
+        radius.card.default → 8<br>
+        typography.body.size → 16
+      </div>
+      <div class="chip-group">
+        <span class="chip chip-orange">Tokens Studio</span>
+        <span class="chip chip-gray">Style Dictionary</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prototypage -->
+  <div class="card">
+    <div class="card-tab" style="background: var(--pink);"></div>
+    <span class="card-number">prototype</span>
+    <div class="card-title" style="color: var(--pink-dark);">Prototypage Figma</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">🔗</span>
+        <div class="rule-text"><strong>Connexions</strong> — relier frames pour simuler la navigation</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">⚡</span>
+        <div class="rule-text"><strong>Smart Animate</strong> — transitions fluides entre états similaires</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🖱️</span>
+        <div class="rule-text"><strong>Interactions</strong> — On click / hover / drag / key press</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📱</span>
+        <div class="rule-text"><strong>Preview</strong> — Cmd+P pour tester sur le device</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 5 — LIVRABLES & HANDOFF
+════════════════════════════════════════════ -->
+<div class="section-label">📦 Livrables & Handoff dev</div>
+<div class="board-4">
+
+  <div class="card">
+    <div class="card-tab" style="background: var(--green);"></div>
+    <span class="card-number">livrable 01</span>
+    <div class="card-title" style="color: var(--green-dark);">Dev Mode Figma</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">👁️</span>
+        <div class="rule-text">Le dev inspecte <strong>sans modifier</strong> le fichier</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📋</span>
+        <div class="rule-text">Export CSS, iOS, Android automatique</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🏷️</span>
+        <div class="rule-text">Les noms de composants = noms dans le code</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tab" style="background: var(--blue);"></div>
+    <span class="card-number">livrable 02</span>
+    <div class="card-title" style="color: var(--blue-dark);">Annotations</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">📝</span>
+        <div class="rule-text">Documenter les <strong>interactions</strong> et micro-animations</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">♿</span>
+        <div class="rule-text">Annoter les <strong>rôles ARIA</strong> et niveaux de titre</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">📱</span>
+        <div class="rule-text">Préciser le comportement <strong>responsive</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tab" style="background: var(--purple);"></div>
+    <span class="card-number">livrable 03</span>
+    <div class="card-title" style="color: var(--purple-dark);">Accessibilité WCAG</div>
+    <div class="card-body">
+      <div class="chip-group">
+        <span class="chip chip-green">AA = 4.5:1</span>
+        <span class="chip chip-blue">AAA = 7:1</span>
+      </div>
+      <div class="rule-row" style="margin-top: 8px;">
+        <span class="rule-icon">⌨️</span>
+        <div class="rule-text">Navigation <strong>clavier</strong> possible partout</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🔤</span>
+        <div class="rule-text">Taille min <strong>16px</strong> pour le body text</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">🚫</span>
+        <div class="rule-text">Jamais de couleur seule pour véhiculer une info</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tab" style="background: var(--orange);"></div>
+    <span class="card-number">livrable 04</span>
+    <div class="card-title" style="color: var(--orange-dark);">Checklist handoff</div>
+    <div class="card-body">
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Tous les états couverts (hover, focus, disabled, error)</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Breakpoints mobile / tablet / desktop</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Composants nommés comme dans le code</div>
+      </div>
+      <div class="rule-row">
+        <span class="rule-icon">☑️</span>
+        <div class="rule-text">Tokens appliqués, pas de valeurs hardcodées</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Footer ── -->
+<div class="board-footer">
+  <span class="sticky sticky-y">Studio Meringué ✨</span>
+  <span class="sticky sticky-m" style="transform: rotate(1deg);">UX/UI Design</span>
+  <span class="sticky sticky-b" style="transform: rotate(-0.5deg);">Figma</span>
+  <span class="sticky sticky-p" style="transform: rotate(1.5deg);">DesignOps</span>
+  <span class="footer-note">Référence 2025</span>
+</div>
+
+</body>
+</html>
